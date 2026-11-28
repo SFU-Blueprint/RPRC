@@ -1,11 +1,19 @@
 @import 'tailwindcss';
-@import "tw-animate-css";
+@import 'tw-animate-css';
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --shadow-card: var(--shadow-card-value);
   --color-background: var(--background);
+  --color-background-off-white: var(--background-off-white);
+  --color-primary-black: var(--primary-black);
+  --color-card-background-gray: var(--card-background-gray);
+  --color-background-reverse: var(--background-reverse);
   --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-content-secondary: var(--content-secondary);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -32,11 +40,29 @@
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-signup-primary-green-100: var(--signup-primary-green-100);
+  --color-signup-primary-green-300: var(--signup-primary-green-300);
+  --color-signup-primary-green-400: var(--signup-primary-green-400);
+  --color-signup-primary-green-500: var(--signup-primary-green-500);
+  --color-signup-primary-green-600: var(--signup-primary-green-600);
+  --color-signup-primary-green-700: var(--signup-primary-green-700);
+  --color-signup-neutral-50: var(--signup-neutral-50);
+  --color-signup-neutral-100: var(--signup-neutral-100);
+  --color-signup-neutral-200: var(--signup-neutral-200);
+  --color-signup-neutral-700: var(--signup-neutral-700);
+  --color-signup-neutral-750: var(--signup-neutral-750);
+  --color-signup-neutral-800: var(--signup-neutral-800);
+  --color-signup-neutral-900: var(--signup-neutral-900);
+  --color-signup-neutral-950: var(--signup-neutral-950);
+  --color-signup-membership-option-selected: var(--signup-membership-option-selected);
+  --color-content-active: var(--content-active);
+  --color-interactive-feature-stroke: var(--interactive-feature-stroke);
+  --color-feedback-info: var(--feedback-info);
+  --color-feedback-info-accent: var(--feedback-info-accent);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -44,18 +70,71 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-application-detail-blue-500: var(--application-detail-blue-500);
+  --color-application-detail-blue-100: var(--application-detail-blue-100);
+  --color-application-detail-accent-green: var(--application-detail-accent-green);
+  --color-application-detail-text-primary: var(--application-detail-text-primary);
+  --color-application-detail-text-secondary: var(--application-detail-text-secondary);
+  --color-application-detail-border-100: var(--application-detail-border-100);
+  --color-application-detail-border-50: var(--application-detail-border-50);
+  --color-application-detail-background: var(--application-detail-background);
+  --color-application-approved: var(--application-approved);
+  --color-application-approved-border: var(--application-approved-border);
+  --color-application-rejected: var(--application-rejected);
+  --color-destructive-default: var(--destructive-default);
+  --color-application-rejected-icon-background: var(--application-rejected-icon-background);
+  --color-application-conflict-background: var(--application-conflict-background);
+  --color-application-conflict-border: var(--application-conflict-border);
+  --color-application-conflict-note: var(--application-conflict-note);
+  --color-admin-navbar: var(--admin-navbar);
+  --color-edit-profile-button: var(--edit-profile-button);
+  --color-warning-stroke: var(--warning-stroke);
+  --color-warning: var(--warning);
+  --color-content-error: var(--content-error);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-rejected: var(--surface-rejected);
+
+  --breakpoint-stack-membership-options: 72.5rem;
+  /* 1160px */
+  --breakpoint-xs: 30rem;
+  /* 480px */
 }
 
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
+  --background-reverse: #423f3a;
   --foreground: oklch(0.145 0 0);
+  --content-active: #003e00;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
+  --primary: #5eb42d;
+  --primary-light: #cfe8c0;
+  --content-secondary: #68655f;
+  --card-background-gray: #f6f6f6;
+  --background-off-white: #f5f4f2;
+  --primary-black: #28231a;
   --primary-foreground: oklch(0.985 0 0);
+  --interactive-feature-stroke: #534f48;
+  /* Signup Design Tokens */
+  --signup-primary-green-100: #e8f5e0;
+  --signup-primary-green-300: #b2dc93;
+  --signup-primary-green-400: #90cd5f;
+  --signup-primary-green-500: #5eb42d;
+  --signup-primary-green-600: #2b8100;
+  --signup-primary-green-700: #004e00;
+  --signup-neutral-50: #fffdfa;
+  --signup-neutral-100: #f6f6f6;
+  --signup-neutral-200: #e9e9e8;
+  --signup-neutral-700: #403f39;
+  --signup-neutral-750: #25221a;
+  --signup-neutral-800: #28231a;
+  --signup-neutral-900: #2a2725;
+  --signup-neutral-950: #1a1816;
+  --signup-membership-option-selected: #d6d9f0;
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
@@ -79,6 +158,34 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --application-detail-blue-500: #2d3fb4;
+  --application-detail-blue-100: #d5d9f0;
+  --application-detail-accent-green: #aed996;
+  --application-detail-text-primary: #28231a;
+  --application-detail-text-secondary: #68655f;
+  --application-detail-border-100: #93918c;
+  --application-detail-border-50: #bebdba;
+  --application-detail-background: #f9fafb;
+  --application-approved: #eff7ea;
+  --application-approved-border: #004e00;
+  --application-rejected: #fbeaea;
+  --destructive-default: #aa2628;
+  --application-rejected-icon-background: #962123;
+  --application-conflict-background: #fdf6ea;
+  --application-conflict-border: #e6a835;
+  --application-conflict-note: #f5e0b8;
+  --admin-navbar: #3a3226;
+  --shadow-card-value: 0px 1px 2px 0px #0000001A, 0px 1px 8px 1px #0000001A;
+  --feedback-info: #d5d9f0;
+  --feedback-info-accent: #6c78ca;
+
+  --edit-profile-button: #74654C;
+  --warning-stroke: #A87A27;
+  --warning: #86621F;
+  --content-error: #6A1719;
+  --surface-secondary: #FBEDD7;
+  --surface-rejected: #FBEAEA;
+
 }
 
 .dark {
@@ -119,7 +226,19 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer utilities {
+  .shadow-card {
+    box-shadow: var(--shadow-card);
   }
 }

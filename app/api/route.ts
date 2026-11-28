@@ -1,5 +1,3 @@
-import { NextResponse } from 'next/server';
-
-export function GET() {
-  return NextResponse.json({ message: 'API endpoint ready' });
+export async function GET() {
+  return Response.json({ message: 'API root endpoint' });
 }
