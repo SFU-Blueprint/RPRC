@@ -35,10 +35,20 @@ export async function signOutClient(): Promise<void> {
   if (error) throw error;
 }
 
-export async function exchangeCodeForSession(code: string): Promise<{
+/**
+ * Waits for the browser client to finish exchanging the `?code=` in the URL, then reports
+ * whether that produced a session. The client exchanges the code itself on startup
+ * (`detectSessionInUrl`) and deletes the PKCE code verifier, so exchanging it again here
+ * would always fail.
+ */
+export async function getSessionFromAuthCode(): Promise<{
   error: string | null;
 }> {
   const supabase = createClient();
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
-  return { error: error?.message ?? null };
+  const {
+    data: { session },
+    error,
+  } = await supabase.auth.getSession();
+  if (error) return { error: error.message };
+  return { error: session ? null : 'No session from auth code' };
 }

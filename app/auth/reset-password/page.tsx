@@ -11,7 +11,7 @@ import { PasswordInput } from '@/components/forms/inputs/PasswordInput';
 import { inter, robotoCondensed, headerStyles, bodyStyles } from '@/app/fonts';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { exchangeCodeForSession } from '@/lib/api/services/auth-service';
+import { getSessionFromAuthCode } from '@/lib/api/services/auth-service';
 
 function ResetPasswordForm() {
   const router = useRouter();
@@ -52,11 +52,13 @@ function ResetPasswordForm() {
         return;
       }
 
-      const { error: exchangeError } = await exchangeCodeForSession(code);
+      // The Supabase browser client exchanges the code on its own; wait for it.
+      const { error: exchangeError } = await getSessionFromAuthCode();
 
       if (exchangeError) {
         console.error(
           'Error exchanging code for session, redirecting to error page',
+          exchangeError,
         );
         router.replace(`${ROUTES.ERROR}?type=${ErrorType.LINK_INVALID}`);
         return;
