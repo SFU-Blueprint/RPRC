@@ -50,5 +50,11 @@ export async function getSessionFromAuthCode(): Promise<{
     error,
   } = await supabase.auth.getSession();
   if (error) return { error: error.message };
+  // A successful exchange removes `code` from the URL. If it's still there, the exchange
+  // failed (reused/expired link, or no code verifier in this browser), and any session is
+  // an older one that must not be used to reset the password.
+  if (new URLSearchParams(window.location.search).has('code')) {
+    return { error: 'Auth code was not exchanged' };
+  }
   return { error: session ? null : 'No session from auth code' };
 }
