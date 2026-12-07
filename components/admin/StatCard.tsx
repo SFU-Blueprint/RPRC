@@ -7,7 +7,7 @@ export type { StatCardsData };
 
 const STAT_CARD_CONFIG: Record<StatCardType, { label: string; image: string }> = {
   independent: {
-    label: 'Independent Members',
+    label: 'Individual Members',
     image: '/Adminpage/AdminIndependentMemebers.png',
   },
   organization: {
@@ -15,7 +15,7 @@ const STAT_CARD_CONFIG: Record<StatCardType, { label: string; image: string }> =
     image: '/Adminpage/AdminOrganiziationMembers.png',
   },
   toReview: {
-    label: 'To Review',
+    label: 'Applications to Review',
     image: '/Adminpage/AdminNewApplicationsIcon.png',
   },
 };
@@ -31,8 +31,7 @@ function StatCard({ type, value }: StatCardProps) {
 
   return (
     <BackdropContainer
-      className="flex-1 min-w-0 aspect-square md:aspect-auto flex flex-col items-center justify-center text-center
-        border-2 border-primary-black rounded-[16px] p-4 md:p-5 lg:p-6"
+      className="flex-1 min-w-0 aspect-square md:aspect-auto flex flex-col items-center justify-center text-center rounded-3xl p-4 md:p-5 lg:p-6 border border-black/10 shadow-card"
     >
       {/* Mobile: icon on top, then number, then label. Desktop: icon + number in a row, label below */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-center gap-2 mb-1.5 md:gap-2">

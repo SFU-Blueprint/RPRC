@@ -14,19 +14,20 @@ export default async function AdminDashboard() {
 
   return (
     <div className="">
-      <div className="max-w-screen-2xl mx-auto px-8 md:px-10 lg:px-12 pb-12 md:pb-16 lg:pb-20 mt-2">
-        <div className="max-w-[90rem] mx-auto px-4 md:px-8">
+      <div className="max-w-screen-2xl mx-auto px-5 md:px-10 lg:px-12 pb-12 md:pb-16 lg:pb-20 mt-2">
+        <div className={`max-w-360 mx-auto md:px-8 ${robotoCondensed.className}`}>
+          <p className='mt-5.75 md:mt-10.5 text-sm md:text-lg'>Manage member applications and data.</p>
           <h1
-            className={`${robotoCondensed.className} mt-5.75 md:mt-10.5 mb-6 text-[28px] md:text-[32px] font-bold`}
+            className="mt-2 mb-6 text-[28px] md:text-[32px] font-bold"
           >
-            Overview
+            Dashboard Overview
           </h1>
           <StatCards stats={statCardsData} />
         </div>
-        <div className="max-w-[90rem] mx-auto px-4 md:px-8">
+        <div className="max-w-360 mx-auto md:px-8">
           <ManageApplications applications={applications} />
         </div>
       </div>
-    </div>
+    </div >
   );
 }
