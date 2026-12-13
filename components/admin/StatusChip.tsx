@@ -16,7 +16,7 @@ export default function StatusChip({ theme }: StatusChipProps) {
       className={`${inter.className} rounded-full flex justify-center items-center gap-x-2 py-1 px-2.75 w-fit`}
       style={{ backgroundColor: status.color }}
     >
-      <div className="rounded-full w-2 h-2 bg-white"></div>
+      <div className="rounded-full w-1 h-1 bg-white"></div>
 
       <p className="text-xs text-white">{status.label}</p>
     </div>

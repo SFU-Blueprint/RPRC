@@ -22,7 +22,7 @@ export default function AdminSearchBar({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === 'Enter' && onSearch?.()}
-        className={`${inter.className} w-140 h-auto px-4 py-4 rounded-lg border-2 border-gray-400 bg-white placeholder:text-[#A9A295] text-[16px] focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none`}
+        className={`${inter.className} w-full h-12 md:h-auto px-4 py-0 md:py-4 rounded-lg border-2 border-gray-400 bg-white placeholder:text-[#A9A295] text-[16px] focus-visible:ring-0 focus-visible:ring-offset-0 shadow-none`}
       />
     </div>
   );

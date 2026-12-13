@@ -236,9 +236,3 @@
     cursor: pointer;
   }
 }
-
-@layer utilities {
-  .shadow-card {
-    box-shadow: var(--shadow-card);
-  }
-}

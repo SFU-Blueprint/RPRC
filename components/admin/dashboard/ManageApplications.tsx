@@ -45,24 +45,25 @@ export default function ManageApplications({
   return (
     <div className="mb-20 w-full">
       {/* No backdrop on mobile; backdrop container from md up */}
-      <div className="rounded-[16px] p-5 md:border-2 md:bg-[#F6F6F6] md:p-5 md:shadow-[0_2px_8px_rgba(0,0,0,0.06),0_4px_16px_rgba(0,0,0,0.04)] lg:p-6">
-        <div className="flex items-center justify-between gap-4">
+      <div className="rounded-3xl p-5 md:border-2 md:bg-[#F6F6F6] md:p-5 shadow-card lg:p-6">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-6 md:gap-x-4">
           <h1
-            className={`${robotoCondensed.className} text-[30px] md:text-[32px] font-bold`}
+            className={`${robotoCondensed.className} col-span-2 md:col-span-1 md:col-start-1 md:row-start-1 text-[30px] md:text-[32px] font-bold`}
           >
             Manage Applications
           </h1>
+
+          <div className="min-w-0 md:col-span-2 md:row-start-2 [&>div]:mt-0!">
+            <AdminSearchBar value={searchQuery} onChange={setSearchQuery} />
+          </div>
+
           <Button
             type="button"
             onClick={() => downloadApplicationsCsv(filteredByTab)}
-            className={`${inter.className} cursor-pointer shrink-0 gap-2 h-auto font-semibold text-[14px] md:text-[16px] text-primary-black px-4.25 md:px-6.75 py-3.25 md:py-3.5 rounded-lg border-2 border-gray-400 text-nowrap leading-5 bg-transparent hover:bg-primary-black hover:text-primary-foreground hover:border-primary-black`}
+            className={`${inter.className} md:col-start-2 md:row-start-1 cursor-pointer shrink-0 gap-2 h-12 md:h-auto font-semibold text-[14px] md:text-[16px] text-primary-black px-4.25 md:px-6.75 py-0 md:py-3.5 rounded-lg border-2 border-gray-400 text-nowrap leading-5 bg-transparent hover:bg-primary-black hover:text-primary-foreground hover:border-primary-black`}
           >
             Download List
           </Button>
-        </div>
-
-        <div className="mt-6 w-full [&>div]:!mt-0">
-          <AdminSearchBar value={searchQuery} onChange={setSearchQuery} />
         </div>
 
         {/* Row 3: Filter Tabs */}
@@ -77,11 +78,10 @@ export default function ManageApplications({
                 type="button"
                 onClick={() => setCurrentTab(tab)}
                 variant="outline"
-                className={`cursor-pointer h-auto font-semibold text-[14px] md:text-[16px] px-4.25 md:px-6.75 py-3.25 md:py-3.5 rounded-lg border-2 border-gray-400 text-nowrap leading-5 ${
-                  isActive
-                    ? 'bg-primary-black text-primary-foreground border-primary-black hover:bg-primary-black hover:text-primary-foreground'
-                    : 'bg-transparent hover:bg-primary-black hover:text-primary-foreground hover:border-primary-black'
-                }`}
+                className={`cursor-pointer h-auto font-semibold text-[14px] md:text-[16px] px-4.25 md:px-6.75 py-3.25 md:py-3.5 rounded-lg border-2 border-gray-400 text-nowrap leading-5 ${isActive
+                  ? 'bg-primary-black text-primary-foreground border-primary-black hover:bg-primary-black hover:text-primary-foreground'
+                  : 'bg-transparent hover:bg-primary-black hover:text-primary-foreground hover:border-primary-black'
+                  }`}
               >
                 {tab.label}
               </Button>
